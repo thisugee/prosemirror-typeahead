@@ -1,0 +1,79 @@
+{
+  "name": "prosemirror-typeahead",
+  "version": "0.1.0",
+  "description": "Trigger-character suggestions (@mentions, #tags, /commands) for ProseMirror, with rendering left to you",
+  "license": "MIT",
+  "author": "Ugochukwu Nneji <talktougee@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thisugee/prosemirror-typeahead.git"
+  },
+  "homepage": "https://github.com/thisugee/prosemirror-typeahead#readme",
+  "bugs": {
+    "url": "https://github.com/thisugee/prosemirror-typeahead/issues"
+  },
+  "keywords": [
+    "prosemirror",
+    "prosemirror-plugin",
+    "suggestion",
+    "autocomplete",
+    "typeahead",
+    "mention",
+    "slash-command"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:package": "publint --strict && attw --pack .",
+    "demo": "vite demo --port 3831 --strictPort",
+    "demo:build": "vite build demo --base ./ --outDir ../site --emptyOutDir",
+    "gif": "node scripts/record-demo-gif.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "prosemirror-model": "^1.19.0",
+    "prosemirror-state": "^1.4.0",
+    "prosemirror-view": "^1.31.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "jsdom": "^30.1.3",
+    "prettier": "^3.10.3",
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-history": "^1.5.3",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.42.9",
+    "publint": "^0.3.25",
+    "tsdown": "0.23.1",
+    "typescript": "npm:@typescript/typescript6@~6.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
