@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>prosemirror-typeahead</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #f7f5f0;
+        --card: #ffffff;
+        --ink: #1d1c1a;
+        --muted: #77736b;
+        --line: #e4e0d7;
+        --accent: #2f5bd3;
+        --accent-soft: #e6ecfb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #1a1917;
+          --card: #23221f;
+          --ink: #ece9e2;
+          --muted: #9a958b;
+          --line: #3a3833;
+          --accent: #8fb0ff;
+          --accent-soft: #2c3550;
+        }
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          17px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 640px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 12px;
+      }
+      .record .hint {
+        display: none;
+      }
+      #editor .ProseMirror {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 20px;
+        min-height: 180px;
+        outline: none;
+        white-space: pre-wrap;
+      }
+      h2 {
+        font-size: 22px;
+        margin: 12px 0 4px;
+      }
+      p {
+        margin: 6px 0;
+      }
+      blockquote {
+        margin: 6px 0;
+        padding-left: 12px;
+        border-left: 3px solid var(--line);
+        color: var(--muted);
+      }
+      .mention {
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 4px;
+        padding: 0 3px;
+      }
+      .wikilink {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .query {
+        color: var(--accent);
+      }
+      .popup {
+        position: fixed;
+        min-width: 200px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+        padding: 4px;
+        font-size: 15px;
+        z-index: 1;
+      }
+      .item {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 4px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .item.active {
+        background: var(--accent-soft);
+      }
+      .item small {
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="hint">
+        Type <code>@</code> for people, <code>[[</code> for pages and <code>/</code> for blocks. Arrow keys move, Enter
+        picks, Escape closes.
+      </p>
+      <div id="editor"></div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

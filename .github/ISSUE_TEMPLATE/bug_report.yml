@@ -1,0 +1,36 @@
+name: Bug report
+description: The suggestion opened, closed, matched or inserted the wrong thing
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you typed, and what happened
+      description: Key by key if it matters. Say which trigger, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Plugin options
+      description: Your createSuggestionPlugin options (char, close, autoClose, allowSpaces, findMatch…)
+      render: ts
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: prosemirror-typeahead 0.1.0, prosemirror-view 1.42.9
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and input method
+      placeholder: Safari 19 with the Japanese input method, Chrome 140 on Android…
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: A link to a reproduction, or whether it happens in the demo (pnpm demo)
